@@ -1,0 +1,141 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── CSS Variables ─────────────────────────────────────── */
+:root,
+[data-theme="dark"] {
+  --bg-base:       #0f0f0f;
+  --bg-surface:    #111111;
+  --bg-card:       rgba(255,255,255,0.04);
+  --border-color:  rgba(255,255,255,0.08);
+  --text-primary:  #f1f5f9;
+  --text-secondary:#94a3b8;
+  --text-muted:    #64748b;
+  --scrollbar-bg:  #0f0f0f;
+  --glass-bg:      rgba(255,255,255,0.04);
+  --glass-border:  rgba(255,255,255,0.08);
+  --shadow-card:   8px 16px 40px rgba(239,68,68,0.25);
+}
+
+[data-theme="light"] {
+  --bg-base:       #f8fafc;
+  --bg-surface:    #f1f5f9;
+  --bg-card:       rgba(255,255,255,0.85);
+  --border-color:  rgba(0,0,0,0.08);
+  --text-primary:  #0f172a;
+  --text-secondary:#475569;
+  --text-muted:    #94a3b8;
+  --scrollbar-bg:  #f1f5f9;
+  --glass-bg:      rgba(255,255,255,0.75);
+  --glass-border:  rgba(0,0,0,0.08);
+  --shadow-card:   8px 16px 40px rgba(239,68,68,0.15);
+}
+
+/* System preference fallback */
+[data-theme="system"] {
+  --bg-base:       #0f0f0f;
+  --bg-surface:    #111111;
+  --bg-card:       rgba(255,255,255,0.04);
+  --border-color:  rgba(255,255,255,0.08);
+  --text-primary:  #f1f5f9;
+  --text-secondary:#94a3b8;
+  --text-muted:    #64748b;
+  --scrollbar-bg:  #0f0f0f;
+  --glass-bg:      rgba(255,255,255,0.04);
+  --glass-border:  rgba(255,255,255,0.08);
+  --shadow-card:   8px 16px 40px rgba(239,68,68,0.25);
+}
+
+@media (prefers-color-scheme: light) {
+  [data-theme="system"] {
+    --bg-base:       #f8fafc;
+    --bg-surface:    #f1f5f9;
+    --bg-card:       rgba(255,255,255,0.85);
+    --border-color:  rgba(0,0,0,0.08);
+    --text-primary:  #0f172a;
+    --text-secondary:#475569;
+    --text-muted:    #94a3b8;
+    --scrollbar-bg:  #f1f5f9;
+    --glass-bg:      rgba(255,255,255,0.75);
+    --glass-border:  rgba(0,0,0,0.08);
+    --shadow-card:   8px 16px 40px rgba(239,68,68,0.15);
+  }
+}
+
+/* ─── Base ──────────────────────────────────────────────── */
+* { scroll-behavior: smooth; }
+
+body {
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  transition: background-color 0.4s ease, color 0.4s ease;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* ─── Scrollbar ─────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--scrollbar-bg); }
+::-webkit-scrollbar-thumb { background: #ef4444; border-radius: 10px; }
+
+/* ─── Utilities ─────────────────────────────────────────── */
+.glow-red {
+  box-shadow: 0 0 20px rgba(239,68,68,0.4), 0 0 60px rgba(239,68,68,0.15);
+}
+
+.glow-text {
+  text-shadow: 0 0 20px rgba(239,68,68,0.6);
+}
+
+.card-3d {
+  transform-style: preserve-3d;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+.card-3d:hover {
+  transform: perspective(800px) rotateY(-6deg) rotateX(4deg) translateY(-8px);
+  box-shadow: var(--shadow-card);
+}
+
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  transition: background 0.4s ease, border-color 0.4s ease;
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, #ef4444, #f97316);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.section-animate {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.section-animate.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ─── Theme-aware helpers ───────────────────────────────── */
+.theme-bg       { background-color: var(--bg-base); transition: background-color 0.4s ease; }
+.theme-surface  { background-color: var(--bg-surface); transition: background-color 0.4s ease; }
+.theme-text     { color: var(--text-primary); }
+.theme-muted    { color: var(--text-secondary); }
+.theme-faint    { color: var(--text-muted); }
+.theme-border   { border-color: var(--border-color); }
+
+/* Light theme specific overrides */
+[data-theme="light"] .glass {
+  box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+}
+
+[data-theme="light"] .glow-red {
+  box-shadow: 0 0 16px rgba(239,68,68,0.3), 0 0 40px rgba(239,68,68,0.1);
+}
